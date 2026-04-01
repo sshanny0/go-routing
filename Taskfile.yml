@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  build:
+    cmds:
+      - go build -o bin/api.exe cmd/main.go
+
+  run:
+    deps: [build]
+    cmds:
+      - /bin/api.exe
